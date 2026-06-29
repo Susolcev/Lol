@@ -1,0 +1,111 @@
+<Window x:Class="Proverka2000.Window1"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Proverka2000"
+        mc:Ignorable="d"
+        Title="Склад продуктов" Height="620" Width="920"
+        WindowStartupLocation="CenterScreen" Background="#F4F6F8">
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <DockPanel Margin="0 0 0 14">
+            <StackPanel DockPanel.Dock="Left">
+                <TextBlock Text="Склад продуктов" FontSize="26" FontWeight="SemiBold"/>
+                <TextBlock x:Name="UserInfoText" Margin="0 4 0 0" Foreground="#5B6673"/>
+            </StackPanel>
+            <Button Content="Обновить" DockPanel.Dock="Right" Width="110" Height="34" Click="RefreshButton_Click"/>
+        </DockPanel>
+
+        <TabControl Grid.Row="1">
+            <TabItem Header="Товары">
+                <Grid Margin="12">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <DockPanel Margin="0 0 0 10">
+                        <TextBlock Text="Поиск:" VerticalAlignment="Center" Margin="0 0 8 0"/>
+                        <TextBox x:Name="SearchBox" Width="260" Height="32" Padding="8 4" TextChanged="SearchBox_TextChanged"/>
+                        <TextBlock x:Name="ProductsCountText" VerticalAlignment="Center" Margin="18 0 0 0" Foreground="#5B6673"/>
+                    </DockPanel>
+
+                    <DataGrid x:Name="TovarsGrid" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True"
+                              SelectionMode="Single" CanUserAddRows="False" HeadersVisibility="Column"
+                              AlternatingRowBackground="#EEF2F5" RowHeight="34">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Код" Binding="{Binding ID_Tovar}" Width="60"/>
+                            <DataGridTextColumn Header="Название" Binding="{Binding Name}" Width="160"/>
+                            <DataGridTextColumn Header="Описание" Binding="{Binding Opisanie}" Width="*"/>
+                            <DataGridTextColumn Header="Остаток" Binding="{Binding Count}" Width="90"/>
+                            <DataGridTextColumn Header="Цена" Binding="{Binding Price}" Width="90"/>
+                            <DataGridTextColumn Header="Скидка, %" Binding="{Binding Skidka}" Width="90"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <Border Grid.Row="2" Padding="12" Margin="0 12 0 0" Background="White" BorderBrush="#D8DEE6" BorderThickness="1">
+                        <DockPanel>
+                            <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
+                                <TextBlock Text="Количество:" VerticalAlignment="Center" Margin="0 0 8 0"/>
+                                <TextBox x:Name="OrderCountBox" Text="1" Width="60" Height="30" Padding="8 4"/>
+                            </StackPanel>
+                            <Button Content="Оформить заказ" DockPanel.Dock="Right" Width="150" Height="34" Click="CreateOrderButton_Click"/>
+                        </DockPanel>
+                    </Border>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Дашборд">
+                <Grid Margin="12">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <UniformGrid Columns="5" Margin="0 0 0 12">
+                        <Border Padding="12" Margin="0 0 8 0" Background="White" BorderBrush="#D8DEE6" BorderThickness="1">
+                            <StackPanel>
+                                <TextBlock Text="Товаров" Foreground="#5B6673"/>
+                                <TextBlock x:Name="TotalProductsText" FontSize="24" FontWeight="SemiBold"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Padding="12" Margin="0 0 8 0" Background="White" BorderBrush="#D8DEE6" BorderThickness="1">
+                            <StackPanel>
+                                <TextBlock Text="Заказов" Foreground="#5B6673"/>
+                                <TextBlock x:Name="TotalOrdersText" FontSize="24" FontWeight="SemiBold"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Padding="12" Margin="0 0 8 0" Background="White" BorderBrush="#D8DEE6" BorderThickness="1">
+                            <StackPanel>
+                                <TextBlock Text="Пользователей" Foreground="#5B6673"/>
+                                <TextBlock x:Name="TotalUsersText" FontSize="24" FontWeight="SemiBold"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Padding="12" Margin="0 0 8 0" Background="White" BorderBrush="#D8DEE6" BorderThickness="1">
+                            <StackPanel>
+                                <TextBlock Text="Сумма заказов" Foreground="#5B6673"/>
+                                <TextBlock x:Name="TotalMoneyText" FontSize="24" FontWeight="SemiBold"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Padding="12" Background="White" BorderBrush="#D8DEE6" BorderThickness="1">
+                            <StackPanel>
+                                <TextBlock Text="Мало на складе" Foreground="#5B6673"/>
+                                <TextBlock x:Name="LowStockText" FontSize="24" FontWeight="SemiBold"/>
+                            </StackPanel>
+                        </Border>
+                    </UniformGrid>
+
+                    <GroupBox Grid.Row="1" Header="Последние заказы">
+                        <ListBox x:Name="LastOrdersList" Padding="8"/>
+                    </GroupBox>
+                </Grid>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>
